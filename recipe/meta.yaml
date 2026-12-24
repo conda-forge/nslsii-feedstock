@@ -27,22 +27,23 @@ requirements:
   run:
     - python >={{ python_min }},<3.14
     - appdirs
-    - bluesky-base >=1.8.1
+    - bluesky-base >=1.16
     - bluesky-kafka >=0.8.0
     - caproto
     - databroker >=2.0.0b59
     - h5py
-    - httpx
+    - httpx2
     - ipython
     - ipywidgets
-    - ldap3
     - matplotlib-base
     - msgpack-numpy
     - msgpack-python >=1.0.0
     - numpy
     - opencv
+    - opentelemetry-exporter-otlp-proto-http
+    - opentelemetry-sdk
     - ophyd
-    - ophyd-async >=0.21.4
+    - ophyd-async
     - packaging
     - pillow
     - psutil
@@ -53,10 +54,13 @@ requirements:
     - redis-json-dict
     - redis-py
     - requests
+    - tiled-client >=0.2.21
 
 test:
   requires:
     - python {{ python_min }}
+    # Only nslsii.ophyd_async.devices requires this minimum.
+    - ophyd-async >=0.22
   imports:
     - nslsii
     - nslsii.ad33
