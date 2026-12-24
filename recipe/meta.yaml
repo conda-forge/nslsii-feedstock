@@ -1,5 +1,5 @@
 {% set name = "nslsii" %}
-{% set version = "0.13.1" %}
+{% set version = "0.14.0" %}
 
 package:
   name: {{ name|lower }}
@@ -7,7 +7,7 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/nslsii-{{ version }}.tar.gz
-  sha256: c9926ea7ad3e440d58df473ae07d91621a61a4c6c506ba2a6ca5a9691d14e853
+  sha256: 8e23ff21f15fb818b4a4ed6e4f28e67ebb985113a887637b0fe7a514de2d6d75
 
 build:
   entry_points:
