@@ -1,0 +1,129 @@
+schema_version: 1
+
+context:
+  version: "0.14.0"
+
+package:
+  name: nslsii
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/n/nslsii/nslsii-${{ version }}.tar.gz
+  sha256: 8e23ff21f15fb818b4a4ed6e4f28e67ebb985113a887637b0fe7a514de2d6d75
+
+build:
+  python:
+    entry_points:
+      - sync-experiment = nslsii.sync_experiment:main
+      - what-is-ioc = nslsii.epics_utils:main
+      - axis-saver-ioc = nslsii.iocs.caproto_saver:start_axis_ioc
+  script: python -m pip install . -vv --no-deps --no-build-isolation
+  number: 1
+  noarch: python
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling
+    - hatch-vcs
+  run:
+    - python >=${{ python_min }},<3.14
+    - appdirs
+    - bluesky-base >=1.16
+    - bluesky-kafka >=0.8.0
+    - caproto
+    - databroker >=2.0.0b59
+    - h5py
+    - httpx2
+    - ipython
+    - ipywidgets
+    - matplotlib-base
+    - msgpack-numpy
+    - msgpack-python >=1.0.0
+    - numpy
+    - opencv
+    - opentelemetry-exporter-otlp-proto-http
+    - opentelemetry-sdk
+    - ophyd
+    - ophyd-async
+    - packaging
+    - pillow
+    - psutil
+    - pycryptodome
+    - pyolog
+    - pyyaml
+    - recordwhat
+    - redis-json-dict
+    - redis-py
+    - requests
+    - tiled-client >=0.2.21
+
+tests:
+  - requirements:
+      run:
+        - python ${{ python_min }}.*
+        # Only nslsii.ophyd_async.devices requires this minimum.
+        - ophyd-async >=0.22
+    script:
+      - python -c "import nslsii"
+      - python -c "import nslsii.ad33"
+      - python -c "import nslsii.areadetector"
+      - python -c "import nslsii.areadetector.xspress3"
+      - python -c "import nslsii.common"
+      - python -c "import nslsii.common.ipynb"
+      - python -c "import nslsii.common.ipynb.animation"
+      - python -c "import nslsii.common.ipynb.info"
+      - python -c "import nslsii.common.ipynb.logutils"
+      - python -c "import nslsii.common.ipynb.nbviewer"
+      - python -c "import nslsii.detectors"
+      - python -c "import nslsii.detectors.QEPro"
+      - python -c "import nslsii.detectors.maia"
+      - python -c "import nslsii.detectors.trigger_mixins"
+      - python -c "import nslsii.detectors.utils"
+      - python -c "import nslsii.detectors.webcam"
+      - python -c "import nslsii.detectors.xspress3"
+      - python -c "import nslsii.detectors.zebra"
+      - python -c "import nslsii.devices"
+      - python -c "import nslsii.epics_utils"
+      - python -c "import nslsii.iocs"
+      - python -c "import nslsii.iocs.caproto_saver"
+      # The following error happened for Win/Py312:
+      #   AttributeError: module 'multiprocessing.connection' has no attribute 'CHALLENGE'. Did you mean: '_CHALLENGE'?
+      # Excluding the test for that platform/Python version for now.
+      - python -c "import sys; sys.platform == 'win32' and sys.version_info[:2] == (3, 12) or __import__('nslsii.iocs.eps_two_state_ioc_sim')"
+      # Uncomment the next line once https://github.com/NSLS2/nslsii/issues/129
+      # is resolved.
+      # - nslsii.iocs.thermo_sim
+      - python -c "import nslsii.iocs.utils"
+      - python -c "import nslsii.kafka_utils"
+      - python -c "import nslsii.motors.delta_tau"
+      - python -c "import nslsii.ophyd_async"
+      - python -c "import nslsii.ophyd_async.devices"
+      - python -c "import nslsii.ophyd_async.providers"
+      - python -c "import nslsii.plans"
+      - python -c "import nslsii.plans.maia"
+      - python -c "import nslsii.proposals"
+      - python -c "import nslsii.sync_experiment"
+      - python -c "import nslsii.sync_experiment.sync_experiment"
+      - python -c "import nslsii.temperature_controllers"
+      - python -c "import nslsii.transforms"
+      - python -c "import nslsii.utils"
+      - sync-experiment --help
+      - what-is-ioc --help
+      - axis-saver-ioc --help
+
+about:
+  homepage: https://github.com/NSLS2/nslsii
+  summary: Tools for data collection and analysis at NSLS-II
+  license: BSD-3-Clause
+  license_file: LICENSE
+
+extra:
+  recipe-maintainers:
+    - thopkins32
+    - jwlodek
+    - gwbischof
+    - mrakitin
+    - jennmald
+    - conda-forge/event-model
